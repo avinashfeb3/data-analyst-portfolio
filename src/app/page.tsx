@@ -1,3 +1,4 @@
+import { Preloader } from "@/components/preloader";
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
 import { TechMarquee, Stats } from "@/components/stats";
@@ -8,10 +9,12 @@ import { Projects } from "@/components/projects";
 import { Education } from "@/components/education";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
+import { ScrollTop } from "@/components/scroll-top";
 
 export default function Home() {
   return (
     <>
+      <Preloader />
       <Navbar />
       <main id="main">
         <Hero />
@@ -25,6 +28,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <ScrollTop />
     </>
   );
 }

@@ -116,9 +116,6 @@ export function Footer() {
             © {new Date().getFullYear()} Avinash Singh. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
-            <p className="font-mono text-[8px] uppercase tracking-[0.1em] text-muted/70">
-              Next.js · Tailwind · GSAP
-            </p>
             <Link
               href="#home"
               className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent/30 hover:text-accent"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ArrowDown, Download, Mail, Phone } from "lucide-react";
@@ -11,9 +11,27 @@ import { LinkedinIcon } from "@/components/linkedin-icon";
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!document.querySelector("[data-preloader]")) {
+      setReady(true);
+      return;
+    }
+
+    const start = () => setReady(true);
+    window.addEventListener("portfolio:ready", start, { once: true });
+    const fallback = window.setTimeout(start, 5000);
+
+    return () => {
+      window.removeEventListener("portfolio:ready", start);
+      window.clearTimeout(fallback);
+    };
+  }, []);
 
   useGSAP(
     () => {
+      if (!ready) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
       const q = gsap.utils.selector(root);
@@ -54,7 +72,7 @@ export function Hero() {
         { opacity: 1, duration: 1.4, ease: "power2.out", delay: 1.9 },
       );
     },
-    { scope: root },
+    { scope: root, dependencies: [ready] },
   );
 
   return (
@@ -90,14 +108,12 @@ export function Hero() {
             </p>
 
             <h1
-              className="mt-4 font-display text-[clamp(3.5rem,8.2vw,6.1rem)] font-semibold leading-[0.9] tracking-[-0.055em]"
+              className="mt-4 whitespace-nowrap font-display text-[clamp(2rem,10.5vw,4rem)] font-semibold leading-[1.05] tracking-[-0.055em] lg:text-[clamp(2.6rem,5.2vw,5.2rem)]"
               aria-label="Avinash Singh"
             >
-              <span className="block overflow-hidden pb-1" aria-hidden="true">
-                <span className="hero-title-word block">Avinash</span>
-              </span>
-              <span className="block overflow-hidden pb-2" aria-hidden="true">
-                <span className="hero-title-word block text-gradient">Singh.</span>
+              <span className="inline-flex max-w-full overflow-hidden pb-2" aria-hidden="true">
+                <span className="hero-title-word">Avinash</span>
+                <span className="hero-title-word text-gradient">&nbsp;Singh.</span>
               </span>
             </h1>
 
