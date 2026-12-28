@@ -115,15 +115,6 @@ export function Footer() {
           <p className="font-mono text-[9px] tracking-[0.06em] text-muted">
             © {new Date().getFullYear()} Avinash Singh. All rights reserved.
           </p>
-          <div className="flex items-center gap-4">
-            <Link
-              href="#home"
-              className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent/30 hover:text-accent"
-              aria-label="Back to top"
-            >
-              <ArrowUp className="h-3.5 w-3.5" />
-            </Link>
-          </div>
         </div>
       </div>
     </footer>

@@ -40,13 +40,19 @@ All résumé content lives in `src/lib/data.ts`:
 - education
 - certification
 
-Résumé download: `public/Avinash-Singh-Resume.pdf`
+Résumé download: `/Avinash-Singh-Resume.pdf`
+
+The résumé keeps its original PDF template (`src/lib/resume-template.pdf`) and is
+served by `src/app/Avinash-Singh-Resume.pdf/route.ts`. Any project added to the
+`projects` array in `src/lib/data.ts` that is not already in the template is appended
+to the Projects section automatically in the same layout (see `src/lib/resume.ts`).
 
 ## Structure
 
 ```
 src/
   app/
+    Avinash-Singh-Resume.pdf/route.ts  generated résumé PDF
     globals.css      theme, layout, dashboard and component styles
     layout.tsx       metadata and fonts
     page.tsx         page composition
@@ -54,9 +60,11 @@ src/
     navbar, hero, stats, about, skills, experience,
     projects, project-preview, education, contact, footer
   lib/
-    data.ts          résumé content
+    data.ts             portfolio and résumé content
+    resume.ts           appends new projects to the résumé template
+    resume-template.pdf original résumé layout
+    fonts/              Roboto fonts used by the template
 public/
   avatar.jpg
   icon.svg
-  Avinash-Singh-Resume.pdf
 ```

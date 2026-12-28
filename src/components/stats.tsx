@@ -1,3 +1,5 @@
+import { stats } from "@/lib/data";
+
 const tools = [
   "Power BI",
   "SQL Server",
@@ -53,12 +55,7 @@ export function Stats() {
           className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-card/50 backdrop-blur-sm md:grid-cols-4"
           data-reveal-group
         >
-          {[
-            { value: "7,000", suffix: "+", label: "Customers analyzed", note: "churn project" },
-            { value: "26.5", suffix: "%", label: "Churn rate uncovered", note: "customer analysis", decimals: 1 },
-            { value: "3", suffix: "", label: "Analytics dashboards", note: "Power BI builds" },
-            { value: "3", suffix: "+", label: "Years in operations", note: "data-driven delivery" },
-          ].map((stat, index) => (
+          {stats.map((stat, index) => (
             <div
               key={stat.label}
               className={`border-line p-5 sm:p-6 md:p-7 ${
@@ -70,11 +67,13 @@ export function Stats() {
               <div className="flex items-baseline gap-0.5">
                 <span
                   className="stat-value text-foreground"
-                  data-counter={stat.value.replace(/,/g, "")}
+                  data-counter={stat.value}
                   data-suffix={stat.suffix}
                   data-decimals={stat.decimals ?? 0}
                 >
-                  {stat.value}
+                  {stat.decimals
+                    ? stat.value.toFixed(stat.decimals)
+                    : stat.value.toLocaleString("en-US")}
                   {stat.suffix}
                 </span>
               </div>
